@@ -1,0 +1,765 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: #ffffff;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+header {
+    text-align: center;
+    margin-bottom: 50px; /* 간격 증가 */
+    background: transparent; /* 배경 투명 */
+    padding: 30px 0; /* 좌우 패딩 제거, 상하만 유지 */
+    /* 박스 관련 스타일 모두 제거 */
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #0d47a1, #42a5f5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+}
+
+header p {
+    font-size: 1.2em;
+    color: #666;
+}
+
+/* Section Styles */
+.section {
+    background: #ffffff;
+    margin-bottom: 40px; /* 30px에서 40px로 증가 */
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+    transition: all 0.3s ease;
+}
+
+.section h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 3px solid #0d47a1;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.section h3 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+/* Button Grid */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+    justify-content: center; /* 그리드 전체를 가운데 정렬 */
+}
+
+/* Model Section - 더 많은 모델을 표시하기 위해 그리드 조정 */
+#model-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+    max-height: none; /* 높이 제한 제거 */
+    justify-content: center; /* 모델 그리드 전체를 가운데 정렬 */
+}
+
+/* Button Styles */
+.region-btn, .manufacturer-btn {
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 1.32em; /* 20% 증가 (1.1em * 1.2 = 1.32em) */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    color: #0d47a1;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.model-btn {
+    padding: 15px 20px;
+    border-radius: 12px;
+    font-size: 1.1em; /* 모델 버튼은 기존 크기 유지 */
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #ffffff;
+    color: #0d47a1;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.region-btn::before,
+.manufacturer-btn::before,
+.model-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transition: left 0.5s;
+}
+
+.region-btn:hover::before,
+.manufacturer-btn:hover::before,
+.model-btn:hover::before {
+    left: 100%;
+}
+
+.region-btn:hover,
+.manufacturer-btn:hover,
+.model-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(13, 71, 161, 0.3);
+    background: linear-gradient(45deg, #0d47a1, #42a5f5);
+    color: white;
+    border: 2px solid #1565c0 !important; /* hover 시 그라데이션과 조화되는 파란색 테두리 */
+}
+
+.region-btn.active,
+.manufacturer-btn.active,
+.model-btn.active {
+    background: linear-gradient(45deg, #0d47a1, #42a5f5);
+    color: white;
+    border-color: #1565c0;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(13, 71, 161, 0.4);
+}
+
+/* Direct Regions vs Province Regions */
+.direct-regions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #eee;
+    justify-content: center; /* 직할시 그리드 전체를 가운데 정렬 */
+}
+
+.province-regions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    justify-content: center; /* 도 단위 그리드 전체를 가운데 정렬 */
+}
+
+.region-btn.direct {
+    background: #ffffff;
+    border: 2px solid #e0e0e0;
+    color: #0d47a1;
+}
+
+.region-btn.province {
+    background: #ffffff;
+    border: 2px solid #e0e0e0;
+    color: #0d47a1;
+}
+
+/* 지역 버튼 선택 상태 명시적 스타일 */
+.region-btn.active,
+.region-btn.direct.active,
+.region-btn.province.active {
+    background: linear-gradient(45deg, #0d47a1, #42a5f5) !important;
+    color: white !important;
+    border-color: #1565c0 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(13, 71, 161, 0.4) !important;
+}
+
+/* 지역 버튼 hover 효과 명시적 스타일 */
+.region-btn:hover,
+.region-btn.direct:hover,
+.region-btn.province:hover {
+    background: linear-gradient(45deg, #0d47a1, #42a5f5) !important;
+    color: white !important;
+    border-color: #1565c0 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(13, 71, 161, 0.3) !important;
+}
+
+/* 모든 버튼의 기본 텍스트 색상 명시적 설정 */
+.region-btn:not(.active):not(:hover),
+.manufacturer-btn:not(.active):not(:hover),
+.model-btn:not(.active):not(:hover) {
+    color: #0d47a1 !important;
+}
+
+/* 이전 중복 규칙들은 위의 통합된 규칙으로 대체됨 */
+
+/* 브라우저 기본 버튼 스타일 완전 제거 */
+.region-btn,
+.manufacturer-btn,
+.model-btn {
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    border: 2px solid #e0e0e0 !important;
+    box-shadow: none !important;
+}
+
+/* 모든 상태에서 아웃라인 완전 제거 */
+.region-btn:focus,
+.manufacturer-btn:focus,
+.model-btn:focus,
+.region-btn:active,
+.manufacturer-btn:active,
+.model-btn:active,
+.region-btn:focus-visible,
+.manufacturer-btn:focus-visible,
+.model-btn:focus-visible,
+.region-btn:focus-within,
+.manufacturer-btn:focus-within,
+.model-btn:focus-within {
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    box-shadow: none !important;
+    border: 2px solid #e0e0e0 !important; /* 클릭/포커스 시 옅은 회색 테두리 */
+}
+
+/* 활성 상태에서는 파란색 테두리 유지 */
+.region-btn.active:focus,
+.manufacturer-btn.active:focus,
+.model-btn.active:focus,
+.region-btn.active:active,
+.manufacturer-btn.active:active,
+.model-btn.active:active {
+    border: 2px solid #1565c0 !important; /* 활성 상태 클릭/포커스 시 그라데이션과 조화되는 파란색 테두리 */
+    outline: 0 !important;
+    outline-width: 0 !important;
+    outline-style: none !important;
+    outline-color: transparent !important;
+    box-shadow: 0 8px 25px rgba(13, 71, 161, 0.4) !important;
+}
+
+.region-btn::-moz-focus-inner,
+.manufacturer-btn::-moz-focus-inner,
+.model-btn::-moz-focus-inner {
+    border: 0 !important;
+    padding: 0 !important;
+    outline: 0 !important;
+}
+
+/* WebKit 브라우저 특수 처리 */
+.region-btn::-webkit-focus-ring,
+.manufacturer-btn::-webkit-focus-ring,
+.model-btn::-webkit-focus-ring {
+    outline: 0 !important;
+}
+
+/* 모든 브라우저에서 강제로 아웃라인 제거 */
+*:focus .region-btn,
+*:focus .manufacturer-btn,
+*:focus .model-btn {
+    outline: 0 !important;
+}
+
+/* 클릭 상태에서 특별 처리 */
+.region-btn:active:not(.active),
+.manufacturer-btn:active:not(.active),
+.model-btn:active:not(.active) {
+    border: 2px solid #1565c0 !important; /* 클릭 시 그라데이션과 조화되는 파란색 테두리 */
+    background: linear-gradient(45deg, #0d47a1, #42a5f5) !important;
+    color: white !important;
+}
+
+/* 선택되지 않은 버튼의 클릭 시 테두리 */
+.region-btn:not(.active):active,
+.manufacturer-btn:not(.active):active,
+.model-btn:not(.active):active {
+    border: 2px solid #1565c0 !important; /* 클릭 시 그라데이션과 조화되는 파란색 테두리 */
+}
+
+/* Search Section Styles */
+.search-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#search-input {
+    width: 100%;
+    padding: 15px 50px 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1.1em;
+    background: #ffffff;
+    color: #0d47a1;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#search-input:focus {
+    outline: none;
+    border-color: #1565c0;
+    box-shadow: 0 4px 15px rgba(13, 71, 161, 0.2);
+}
+
+#search-input::placeholder {
+    color: #999;
+}
+
+.search-clear-btn {
+    position: absolute;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    color: #999;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    outline: none; /* 클릭 시 외곽선 제거 */
+}
+
+.search-clear-btn:hover {
+    background: rgba(13, 71, 161, 0.1);
+    color: #0d47a1;
+}
+
+.search-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.search-suggestions {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 2px solid #0d47a1;
+    border-radius: 12px;
+    max-height: 400px; /* 300px에서 400px로 증가 */
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 8px 25px rgba(13, 71, 161, 0.2);
+    margin-top: 2px;
+}
+
+.search-suggestion-item {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #0d47a1;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+.search-suggestion-item:hover {
+    background: rgba(13, 71, 161, 0.1) !important;
+    color: #0d47a1;
+}
+
+.search-suggestion-item:active {
+    background: rgba(13, 71, 161, 0.2) !important;
+    color: #0d47a1;
+}
+
+.search-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.search-suggestion-item .suggestion-region {
+    font-weight: 600;
+    color: #0d47a1;
+    margin-right: 12px;
+    display: inline-block;
+    min-width: 80px;
+}
+
+.search-suggestion-item .suggestion-model {
+    color: #333;
+    font-weight: 500;
+}
+
+/* Sub-region Container */
+.sub-region-container {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(13, 71, 161, 0.05);
+    border-radius: 15px;
+    border: 2px dashed rgba(13, 71, 161, 0.3);
+}
+
+.sub-region-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Result Card */
+.result-card {
+    background: transparent; /* 배경 투명 */
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    border: none; /* 테두리 제거 */
+}
+
+.selected-info {
+    margin-bottom: 30px;
+    text-align: center;
+    /* 버튼과 동일한 스타일 적용 */
+    background: #ffffff;
+    padding: 30px 35px; /* 보조금 박스와 동일한 패딩 */
+    border-radius: 15px;
+    border: 2px solid #e0e0e0;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    /* 섹션의 전체 너비까지 확장 (패딩 영역 포함) */
+    width: calc(100% + 60px); /* 섹션 패딩 30px * 2 = 60px 추가 */
+    max-width: none; /* 최대 너비 제한 해제 */
+    margin-left: -30px; /* 왼쪽으로 패딩만큼 확장 */
+    margin-right: -30px; /* 오른쪽으로 패딩만큼 확장 */
+}
+
+/* 버튼과 동일한 hover 효과를 위한 before 요소 */
+.selected-info::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.selected-info:hover::before {
+    left: 100%;
+}
+
+.info-sentence {
+    font-size: 1.2em;
+    line-height: 1.8;
+    color: #000000; /* 일반 텍스트는 검정색 */
+    font-weight: 500;
+    text-align: center;
+}
+
+.info-sentence strong {
+    color: #1565c0;
+    font-weight: 700;
+    font-size: 1.1em;
+}
+
+.subsidy-info h3 {
+    color: #333;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.subsidy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 상단 2개 박스를 동일한 크기로 */
+    grid-template-rows: auto auto; /* 2행 구조 */
+    gap: 20px 30px; /* 세로 간격 20px, 가로 간격 30px */
+    /* 섹션의 전체 너비까지 확장 (패딩 영역 포함) */
+    width: calc(100% + 60px); /* 섹션 패딩 30px * 2 = 60px 추가 */
+    max-width: none; /* 최대 너비 제한 해제 */
+    margin-left: -30px; /* 왼쪽으로 패딩만큼 확장 */
+    margin-right: -30px; /* 오른쪽으로 패딩만큼 확장 */
+}
+
+/* 총 보조금 박스가 전체 너비를 차지하도록 */
+.subsidy-item.total {
+    grid-column: 1 / -1; /* 전체 컬럼 차지 */
+    grid-row: 2; /* 두 번째 행 */
+}
+
+.subsidy-item {
+    background: white;
+    padding: 30px 35px; /* 패딩 증가로 더 넓어진 느낌 */
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.subsidy-item:hover {
+    transform: translateY(-5px);
+}
+
+.subsidy-item.total {
+    background: linear-gradient(45deg, #0d47a1, #42a5f5);
+    color: white;
+    grid-column: 1 / -1;
+    font-size: 1.2em;
+}
+
+.subsidy-item .label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.subsidy-item .value {
+    display: block;
+    font-size: 2em;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #0d47a1;
+}
+
+.subsidy-item.total .value {
+    color: white;
+}
+
+.subsidy-item .unit {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Unavailable Model Button */
+.model-btn.unavailable {
+    opacity: 0.5;
+    background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+    color: #999;
+    cursor: not-allowed;
+    position: relative;
+}
+
+.model-btn.unavailable:hover {
+    transform: none;
+    box-shadow: none;
+    background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+    color: #999;
+}
+
+.model-btn.unavailable::after {
+    content: '❌';
+    position: absolute;
+    top: 5px;
+    right: 8px;
+    font-size: 0.8em;
+}
+
+/* Error Message */
+.error-message {
+    background: linear-gradient(135deg, #ffe6e6, #ffcccc);
+    border: 2px solid #ff9999;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #cc3333;
+}
+
+.error-message p {
+    margin-bottom: 10px;
+}
+
+.error-message p:last-child {
+    margin-bottom: 0;
+}
+
+.error-message strong {
+    color: #aa0000;
+}
+
+/* Info Message */
+.info-message {
+    background: linear-gradient(135deg, #e6f3ff, #cce7ff);
+    border: 2px solid #66b3ff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #0066cc;
+}
+
+.info-message p {
+    margin-bottom: 10px;
+}
+
+.info-message p:last-child {
+    margin-bottom: 0;
+}
+
+.info-message strong {
+    color: #004499;
+}
+
+/* No Data Message */
+.no-data-message {
+    background: linear-gradient(135deg, #fff4e6, #ffe6cc);
+    border: 2px solid #ffb366;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    color: #cc6600;
+    margin: 20px 0;
+}
+
+.no-data-message p {
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.no-data-message p:last-child {
+    margin-bottom: 0;
+}
+
+.no-data-message strong {
+    color: #994400;
+    font-size: 1.2em;
+}
+
+/* Reset Button */
+.reset-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    header h1 {
+        font-size: 2em;
+    }
+    
+    .button-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 10px;
+    }
+    
+    .region-btn, .manufacturer-btn {
+        padding: 12px 15px;
+        font-size: 1.2em; /* 모바일에서도 20% 증가 (1em * 1.2 = 1.2em) */
+    }
+    
+    .model-btn {
+        padding: 12px 15px;
+        font-size: 1em; /* 모델 버튼은 기존 크기 유지 */
+    }
+    
+    .subsidy-grid {
+        grid-template-columns: 1fr; /* 모바일에서는 세로 배치 */
+        width: calc(100% + 60px); /* 섹션 패딩 30px * 2 = 60px 추가 */
+        max-width: none; /* 최대 너비 제한 해제 */
+        margin-left: -30px; /* 왼쪽으로 패딩만큼 확장 */
+        margin-right: -30px; /* 오른쪽으로 패딩만큼 확장 */
+    }
+    
+    .subsidy-item.total {
+        grid-column: 1; /* 모바일에서는 단일 컬럼 */
+        grid-row: auto; /* 자동 행 배치 */
+    }
+    
+    .selected-info {
+        padding: 20px 25px; /* 모바일에서도 적절한 패딩 */
+        width: calc(100% + 60px); /* 섹션 패딩 30px * 2 = 60px 추가 */
+        max-width: none; /* 최대 너비 제한 해제 */
+        margin-left: -30px; /* 왼쪽으로 패딩만큼 확장 */
+        margin-right: -30px; /* 오른쪽으로 패딩만큼 확장 */
+    }
+    
+    .info-sentence {
+        font-size: 1.1em;
+        line-height: 1.6;
+        color: #000000; /* 태블릿에서도 검정색 */
+    }
+    
+    .info-sentence strong {
+        font-size: 1.05em;
+    }
+}
+
+@media (max-width: 480px) {
+    .button-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    header {
+        padding: 20px;
+    }
+    
+    .section {
+        padding: 20px;
+    }
+    
+    .selected-info {
+        padding: 15px 20px; /* 작은 화면에서도 적절한 패딩 */
+        width: calc(100% + 40px); /* 모바일 섹션 패딩 20px * 2 = 40px 추가 */
+        max-width: none; /* 최대 너비 제한 해제 */
+        margin-left: -20px; /* 왼쪽으로 패딩만큼 확장 */
+        margin-right: -20px; /* 오른쪽으로 패딩만큼 확장 */
+    }
+    
+    .subsidy-grid {
+        width: calc(100% + 40px); /* 모바일 섹션 패딩 20px * 2 = 40px 추가 */
+        max-width: none; /* 최대 너비 제한 해제 */
+        margin-left: -20px; /* 왼쪽으로 패딩만큼 확장 */
+        margin-right: -20px; /* 오른쪽으로 패딩만큼 확장 */
+    }
+    
+    .info-sentence {
+        font-size: 1em;
+        line-height: 1.5;
+        color: #000000; /* 모바일에서도 검정색 */
+    }
+    
+    .info-sentence strong {
+        font-size: 1em;
+    }
+}

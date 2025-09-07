@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>전기차 보조금 조회 시스템</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>전기차 보조금 조회 시스템</h1>
+            <p>지역과 제조사를 선택하여 전기차 보조금을 확인하세요</p>
+        </header>
+
+        <main>
+            <!-- 검색 섹션 -->
+            <section class="section" id="search-section">
+                <h2>빠른 검색</h2>
+                <div class="search-container">
+                    <div class="search-input-container">
+                        <input type="text" id="search-input" placeholder="지역 + 모델명으로 검색하세요 (예 : 서울 GV60)">
+                        <button id="search-clear-btn" class="search-clear-btn">×</button>
+                    </div>
+                    <div class="search-suggestions" id="search-suggestions" style="display: none;"></div>
+                </div>
+            </section>
+
+            <!-- 지역 선택 섹션 -->
+            <section class="section" id="region-section">
+                <h2>지역 선택</h2>
+                <div class="button-grid" id="region-buttons">
+                    <!-- 직할시 및 특별시 -->
+                    <div class="direct-regions">
+                        <button class="region-btn direct" data-region="서울">서울</button>
+                        <button class="region-btn direct" data-region="부산">부산</button>
+                        <button class="region-btn direct" data-region="대구">대구</button>
+                        <button class="region-btn direct" data-region="인천">인천</button>
+                        <button class="region-btn direct" data-region="광주">광주</button>
+                        <button class="region-btn direct" data-region="대전">대전</button>
+                        <button class="region-btn direct" data-region="울산">울산</button>
+                        <button class="region-btn direct" data-region="세종">세종</button>
+                        <button class="region-btn direct" data-region="제주">제주</button>
+                        <button class="region-btn direct" data-region="한국환경공단">한국환경공단</button>
+                    </div>
+                    
+                    <!-- 도 단위 지역 -->
+                    <div class="province-regions">
+                        <button class="region-btn province" data-region="경기">경기</button>
+                        <button class="region-btn province" data-region="강원">강원</button>
+                        <button class="region-btn province" data-region="충북">충북</button>
+                        <button class="region-btn province" data-region="충남">충남</button>
+                        <button class="region-btn province" data-region="전북">전북</button>
+                        <button class="region-btn province" data-region="전남">전남</button>
+                        <button class="region-btn province" data-region="경북">경북</button>
+                        <button class="region-btn province" data-region="경남">경남</button>
+                    </div>
+                </div>
+
+                <!-- 하위 지역 버튼 -->
+                <div class="sub-region-container" id="sub-region-container" style="display: none;">
+                    <h3>세부 지역 선택</h3>
+                    <div class="button-grid" id="sub-region-buttons"></div>
+                </div>
+            </section>
+
+            <!-- 제조사 선택 섹션 -->
+            <section class="section" id="manufacturer-section" style="display: none;">
+                <h2>제조사 선택</h2>
+                <div class="button-grid" id="manufacturer-buttons"></div>
+            </section>
+
+            <!-- 모델 선택 섹션 -->
+            <section class="section" id="model-section" style="display: none;">
+                <h2>모델 선택</h2>
+                <div class="button-grid" id="model-buttons"></div>
+            </section>
+
+            <!-- 조회 결과 섹션 -->
+            <section class="section" id="result-section" style="display: none;">
+                <h2>조회 결과</h2>
+                <div class="result-card">
+                    <div class="selected-info">
+                        <div class="info-sentence">
+                            내가 등록할 지역은 <strong id="selected-region">-</strong>이고<br>
+                            <strong id="selected-manufacturer">-</strong>에서 출시된 <strong id="selected-model">-</strong> 모델의 보조금은<br>
+                            총 <strong id="total-sentence-subsidy">-</strong>만원이에요.
+                        </div>
+                    </div>
+                    <div class="subsidy-info">
+                        <h3>보조금 정보</h3>
+                        <div class="subsidy-grid">
+                            <div class="subsidy-item">
+                                <span class="label">국비</span>
+                                <span class="value" id="national-subsidy">-</span>
+                                <span class="unit">만원</span>
+                            </div>
+                            <div class="subsidy-item">
+                                <span class="label">지방비</span>
+                                <span class="value" id="local-subsidy">-</span>
+                                <span class="unit">만원</span>
+                            </div>
+                            <div class="subsidy-item total">
+                                <span class="label">총 보조금</span>
+                                <span class="value" id="total-subsidy">-</span>
+                                <span class="unit">만원</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="reset-btn" onclick="resetSelection()">다시 선택하기</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="complete_car_data_regex.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
